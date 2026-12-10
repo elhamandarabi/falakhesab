@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://falakhesab.com/sitemap.xml
