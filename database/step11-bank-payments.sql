@@ -6,6 +6,8 @@
 --  Undo: step11-undo.sql
 --  Updated 15 Nov 2026 (SEC-1): falak_billing_create, falak_billing_report and
 --  falak_billing_cancel refuse callers with no role in the business.
+--  Updated 21 Nov 2026 (SEC-2): those 3 also need the two-step code when the person has
+--  two-step login on; payment approvers and the super admin ALWAYS need it.
 --
 --  Starts SWITCHED OFF (mode 'off'): customers cannot start a bank payment.
 --  Modes:  off  – only the super admin / payment approvers can make TEST requests
@@ -90,6 +92,10 @@ create unique index if not exists payreq_one_open on public.payment_requests (bu
 alter table public.payments add column if not exists request_id uuid;
 alter table public.payment_requests add column if not exists business_name text;
 
+-- SEC-2 helper: the caller entered the two-step login code in this session
+create or replace function public.falak_aal2() returns boolean
+language sql stable as $$ select coalesce(auth.jwt()->>'aal', '') = 'aal2' $$;
+
 -- ---------- who may verify payments ----------
 create or replace function public.falak_is_billing_admin() returns boolean
 language sql stable security definer set search_path = public as $$
@@ -123,6 +129,7 @@ language plpgsql security definer set search_path = public as $$
 declare missing text[] := '{}'; m text := coalesce(v->>'mode','off');
 begin
   if not public.falak_is_super() then raise exception 'BILLING_AUTH: Only the super admin can change payment settings.'; end if;
+  if not public.falak_aal2() then raise exception 'MFA_REQUIRED: Sign in with your two-step login code to change payment settings.'; end if;   -- SEC-2
   if m not in ('off','test','live') then raise exception 'Unknown mode'; end if;
   if m = 'live' then
     if coalesce(v#>>'{company,legal_name}','') = '' then missing := array_append(missing, 'company legal name'); end if;
@@ -161,6 +168,7 @@ declare c jsonb; mode text; cty jsonb; price numeric; sub numeric; rule jsonb; r
         is_test boolean; incl boolean;
 begin
   if public.falak_role(bid) is null then raise exception 'BILLING_AUTH: Only the owner or an administrator can pay for the plan.'; end if;   -- SEC-1: not a member of this business
+  if not public.falak_mfa_ok() then raise exception 'MFA_REQUIRED: Enter your two-step login code first.'; end if;   -- SEC-2: two-step login is on for this account
   if public.falak_role(bid) not in ('owner','admin') then raise exception 'BILLING_AUTH: Only the owner or an administrator can pay for the plan.'; end if;
   select value into c from public.billing_config where id = 1;
   mode := coalesce(c->>'mode','off');
@@ -222,6 +230,7 @@ declare r public.payment_requests;
 begin
   select * into r from public.payment_requests where id = rid for update;
   if r.id is null or public.falak_role(r.business_id) is null then raise exception 'BILLING_AUTH: Not allowed.'; end if;   -- SEC-1: not a member of this business
+  if not public.falak_mfa_ok() then raise exception 'MFA_REQUIRED: Enter your two-step login code first.'; end if;   -- SEC-2: two-step login is on for this account
   if r.id is null or public.falak_role(r.business_id) not in ('owner','admin') then raise exception 'BILLING_AUTH: Not allowed.'; end if;
   if r.status not in ('awaiting_payment','partially_paid','awaiting_verification') then
     raise exception 'BILLING_DONE: This payment is already %.', r.status; end if;
@@ -248,6 +257,9 @@ begin
   -- SEC-1: coalesce makes "not a member of this business" count as no (payment approvers are allowed without being members)
   if r.id is null or not (public.falak_is_billing_admin() or coalesce(public.falak_role(r.business_id) in ('owner','admin'), false)) then
     raise exception 'BILLING_AUTH: Not allowed.'; end if;
+  if not public.falak_mfa_ok() then raise exception 'MFA_REQUIRED: Enter your two-step login code first.'; end if;   -- SEC-2: two-step login is on for this account
+  if not coalesce(public.falak_role(r.business_id) in ('owner','admin'), false) and not public.falak_aal2() then
+    raise exception 'MFA_REQUIRED: Payment approvers must sign in with their two-step login code.'; end if;   -- SEC-2: approver acting on someone else's business
   if r.status not in ('awaiting_payment','awaiting_verification') or r.received_total > 0 then
     raise exception 'BILLING_DONE: This payment can no longer be cancelled.'; end if;
   update public.payment_requests set status = 'cancelled', decided_by = public.falak_email(), decided_at = now() where id = rid;
@@ -265,6 +277,7 @@ language plpgsql security definer set search_path = public as $$
 declare r public.payment_requests; s public.subscriptions; f date; u date; pid uuid; note text := nullif(trim(p_note),'');
 begin
   if not public.falak_is_billing_admin() then raise exception 'BILLING_AUTH: Only a payment approver can do this.'; end if;
+  if not public.falak_aal2() then raise exception 'MFA_REQUIRED: Payment approvers must sign in with their two-step login code.'; end if;   -- SEC-2
   select * into r from public.payment_requests where id = rid for update;           -- one decision at a time
   if r.id is null then raise exception 'BILLING_INPUT: Payment not found.'; end if;
   if r.status in ('approved','rejected','cancelled') then
@@ -341,6 +354,7 @@ language plpgsql security definer set search_path = public as $$
 declare r public.payment_requests;
 begin
   if not public.falak_is_billing_admin() then raise exception 'BILLING_AUTH: Only a payment approver can do this.'; end if;
+  if not public.falak_aal2() then raise exception 'MFA_REQUIRED: Payment approvers must sign in with their two-step login code.'; end if;   -- SEC-2
   update public.payment_requests set invoice_no = nullif(trim(p_no),''), invoice_date = p_date, invoice_by = public.falak_email()
    where id = rid and status = 'approved' returning * into r;
   if r.id is null then raise exception 'BILLING_INPUT: Only approved payments get an invoice number.'; end if;

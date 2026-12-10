@@ -61,7 +61,7 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
  const hash=async h=>{await p.evaluate(x=>location.hash=x,h);await p.waitForTimeout(450)};
  const auth=async(m,e)=>{await hash('#/x');await hash('#/'+m);await p.fill('#aEmail',e);await p.fill('#aPw','secret12');await p.click('#af button');await p.waitForTimeout(700)};
  await p.evaluate(()=>sessionStorage.removeItem('falak_chat_v1'));
- await auth('signup','c@x.com');await auth('login','c@x.com');
+ await auth('signup/pro','c@x.com');await auth('login','c@x.com');
  await p.click('#addBiz');await p.fill('#nbName','C Travel');await p.click('#nbBtn');await p.waitForTimeout(900);
  await hash('#/ticket');
  if(await p.locator('#chatBox').isHidden())await p.click('#chatBtn');
@@ -83,7 +83,7 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
  await p.screenshot({path:'chat-mobile.png'});
  // super admin sees the Chat questions section
  await p.setViewportSize({width:1300,height:900});await p.click('#chatX').catch(()=>{});
- await p.click('#signOut');await p.waitForTimeout(500);await auth('signup','falaktravelagency11@gmail.com');await auth('login','falaktravelagency11@gmail.com');
+ await p.click('#signOut');await p.waitForTimeout(500);await auth('signup/pro','falaktravelagency11@gmail.com');await auth('login','falaktravelagency11@gmail.com');
  await p.evaluate(()=>location.hash='#/admin');await p.waitForTimeout(1200);
  ok(/Chat questions/.test(await p.locator('#view').innerText())&&/No questions yet/.test(await p.locator('#view').innerText()),'admin: Chat questions section');
  ok(!errs.length,'no page errors '+errs.join(' | '));

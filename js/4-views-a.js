@@ -432,6 +432,29 @@ function docView(V,type,x,opt={}){
     if(!shared){if(inb&&x.status!=='paid'&&canWrite('hawala'))actions+=`<button class="btn primary" type="button" id="hwPaid">Mark as paid</button>`;
       const T=lookupOr,msg=[b.name,T('Hawala transfer')+' – '+T('Transfer code')+': '+(x.code||''),T('Amount')+': '+fmt(x.amount)+' '+cur,T('Receiver')+': '+(x.receiver||'')+(x.toCity?' ('+x.toCity+')':''),x.sender?T('Sender')+': '+x.sender:'',T('Status')+': '+T(x.status==='paid'?'Paid':'Pending'),setting('phone')?'☎ '+setting('phone'):''].filter(Boolean).join('\n');
       actions+=`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${String((inb?x.receiverPhone:x.senderPhone)||'').replace(/[^\d]/g,'')}?text=${encodeURIComponent(msg)}">WhatsApp</a>`}
+  }else if(type==='ticket'&&x.service==='cargo'){
+    const c=R('customer',x.customer),a=R('supplier',x.airline),k=ticketCalc(x),s=invoiceStatus('sales')[x.id];title='CARGO RECEIPT';
+    party=`<div><div class="muted small">Sender</div><b>${esc(x.passenger)}</b>${x.paxPhone?`<div dir="ltr" style="text-align:start">${esc(x.paxPhone)}</div>`:''}
+      <div class="muted small" style="margin-top:8px">Receiver</div><b>${esc(x.receiver||'')}</b>${x.receiverPhone?`<div dir="ltr" style="text-align:start">${esc(x.receiverPhone)}</div>`:''}
+      ${c&&c.kind==='agent'?`<div class="muted small" style="margin-top:8px">Agent</div><div>${esc(nm(c))}</div>`:''}</div>`;
+    metaRows=[['Number',x.ref],['Issue date',fmtD(x.date)]];if(x.pnr)metaRows.push(['AWB number',x.pnr]);if(a)metaRows.push(['Airline',nm(a)]);if(x.flightDate)metaRows.push(['Shipping date',fmtD(x.flightDate)]);
+    table=`<thead><tr><th>Description</th><th>Route</th><th class="num">Pieces</th><th class="num">Weight (kg)</th><th class="num">Price per kg</th><th class="num">Amount</th></tr></thead><tbody><tr><td>${esc(x.goods||lookupOr('Cargo'))}</td><td dir="ltr" style="text-align:start">${esc(x.route||'')}</td><td class="num">${x.pieces===''||x.pieces==null?'':esc(x.pieces)}</td><td class="num">${x.kg===''||x.kg==null?'':fmt(x.kg)}</td><td class="num">${x.pricePerKg===''||x.pricePerKg==null?'':fmt(x.pricePerKg)}</td><td class="num">${fmt(k.sell)}</td></tr>
+      ${x.refunded&&k.rc?`<tr><td>Refund</td><td></td><td></td><td></td><td>${fmtD(x.refundDate||x.date)}</td><td class="num">-${fmt(k.rc)}</td></tr>`:''}</tbody>`;
+    totals=`<div class="totals"><span><b style="font-family:var(--body)">Total ${cur}</b></span><b>${fmt(k.netSell)}</b>${s?`<span>Paid</span><b>${fmt(s.paid)}</b><span><b style="font-family:var(--body)">Balance due</b></span><b>${fmt(s.due)}</b>`:''}</div>`+(x.refunded?'<p><span class="tag">Refunded</span></p>':s?`<p class="noprint">${statusTag(s)}</p>`:'');
+    if(!(setting('footers')||[]).length&&setting('invoiceFooter'))extra=`<p style="white-space:pre-line;margin-top:24px">${esc(setting('invoiceFooter'))}</p>`;
+    extra+=`<div class="sig"><div>Prepared by</div><div>Sender signature</div></div>`;
+    if(!shared){
+      if(s&&s.due>0&&canWrite('receipt'))actions+=`<button class="btn primary" type="button" id="tkPayV">Receive payment</button>`;
+      if(x.refunded){const rf=ticketRefund(x);
+        if(rf.custOwed>0&&canWrite('payment'))actions+=`<button class="btn primary" type="button" id="tkRefC">Pay refund to customer</button>`;
+        if(rf.airlineOwes>0&&canWrite('receipt'))actions+=`<button class="btn" type="button" id="tkRefA">Receive refund from airline</button>`}
+      else if(canWrite('ticket'))actions+=`<button class="btn" type="button" id="tkCancel">Cancel / refund</button>`;
+      const phone=String(x.paxPhone||(c&&c.phone)||'').replace(/[^\d]/g,'');
+      const T=lookupOr,L2=(k,v)=>v||v===0?T(k)+': '+v:'';
+      const msg=[b.name,T('Cargo receipt')+' #'+x.ref,L2('Sender',x.passenger),L2('Receiver',[x.receiver,x.receiverPhone].filter(Boolean).join(' ')),L2('AWB number',x.pnr),L2('Airline',a&&nm(a)),L2('Route',x.route),L2('Shipping date',x.flightDate&&fmtD(x.flightDate)),
+        L2('Pieces',x.pieces),L2('Weight (kg)',x.kg!==''&&x.kg!=null?fmt(x.kg):''),L2('Total',fmt(k.netSell)+' '+curLabel(docCur(x))),s?L2('Paid',fmt(s.paid)):'',s?L2('Balance due',fmt(s.due)):'',x.refunded?T('Refunded'):'',setting('phone')?'☎ '+setting('phone'):''].filter(Boolean).join('\n');
+      actions+=`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${encodeURIComponent(msg)}">WhatsApp</a>`;
+    }
   }else if(type==='ticket'){
     const c=R('customer',x.customer),a=R('supplier',x.airline),k=ticketCalc(x),s=invoiceStatus('sales')[x.id];title='TICKET RECEIPT';
     party=`<div><div class="muted small">Passenger</div><b>${esc(x.passenger)}</b>${c&&c.kind==='agent'?`<div class="muted small" style="margin-top:8px">Agent</div><div>${esc(nm(c))}</div>`:''}</div>`;

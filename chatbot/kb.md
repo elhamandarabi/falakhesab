@@ -73,6 +73,7 @@ Support: WhatsApp +93 79 104 4260, email falaktravelagency11@gmail.com, or "Help
 - Due dates: a ticket sold to a sub-agent is due after that agent's Payment terms (days); the airline cost after the airline's Payment terms (set in the supplier/customer details; 0 = due on the issue date). Walk-in customers pay on the issue date.
 - "Refunds" table: every cancelled ticket with its status (Pay back customer, Waiting for airline refund, Done) and buttons to pay the refund or receive it from the airline.
 - Tickets → "+ New ticket": passenger, PNR, ticket number, airline (a supplier marked as airline), route, flight and return dates, sold to (walk-in customer or sub-agent), selling price, cost from airline. Profit is calculated. "Refunded / cancelled" tick box.
+- Cargo by airline: Tickets → + New ticket → Service "Cargo". The form then asks for sender, receiver and phones, AWB number, goods, pieces and weight (kg). Price per kg × weight fills the selling price, airline cost per kg × weight fills the cost (both can be changed). Cargo has its own Cargo receipt (no cost shown, WhatsApp to the sender), a Cargo filter on the Tickets list, a Cargo table in Travel overview (shipments, kg, profit, profit per kg) and its own accounts: Cargo sales (4210) and Cargo cost (5210).
 - The ticket receipt never shows the cost to the customer. Print it or send it on WhatsApp. "Receive payment" from the ticket.
 - Airlines and sub-agents can have deposits ("Add deposit").
 

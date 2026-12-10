@@ -1505,3 +1505,35 @@ Overdue from sub-agents|معوقات نمایندگان فرعی|د فرعي ا�
 Due to airlines in the next 7 days|قابل پرداخت به شرکت‌های هوایی در ۷ روز آینده|په راتلونکو ۷ ورځو کې هوايي شرکتونو ته|Önümüzdeki 7 günde havayollarına ödenecek
 Open refunds|بازپرداخت‌های باز|خلاصې بېرته ورکړې|Açık iadeler
 Due dates: tickets sold to a sub-agent are due after the agent's Payment terms (days); airline costs after the airline's Payment terms. Set 0 to pay on the issue date.|تاریخ سررسید: تکت‌هایی که به نماینده فرعی فروخته می‌شوند پس از «مهلت پرداخت (روز)» همان نماینده سررسید می‌شوند؛ هزینه شرکت هوایی پس از مهلت پرداخت همان شرکت. برای پرداخت در روز صدور، ۰ بگذارید.|د ورکړې نېټه: هغه ټکټونه چې فرعي اجنټ ته پلورل کېږي د هماغه اجنټ د «د تادیې موده (ورځې)» وروسته ورکول کېږي؛ د هوايي شرکت لګښت د هماغه شرکت د تادیې مودې وروسته. د صادرېدو په ورځ د ورکړې لپاره ۰ ولیکئ.|Vade tarihleri: alt acenteye satılan biletler, acentenin Ödeme vadesi (gün) sonunda vadelidir; havayolu maliyetleri havayolunun ödeme vadesi sonunda. Düzenleme günü ödemek için 0 yazın.
+Cargo|بار (کارگو)|کارګو|Kargo
+Cargo sales|فروش کارگو|د کارګو پلور|Kargo satışları
+Cargo cost|هزینه کارگو|د کارګو لګښت|Kargo maliyeti
+Sender (shipper)|فرستنده|لېږونکی|Gönderici
+Sender phone / WhatsApp|تلفن / واتس‌اپ فرستنده|د لېږونکي تلیفون / واټس‌اپ|Gönderici telefonu / WhatsApp
+AWB number (air waybill)|شماره بارنامه هوایی (AWB)|د هوايي بارنامې شمېره (AWB)|AWB numarası (hava konşimentosu)
+AWB number|شماره AWB|د AWB شمېره|AWB numarası
+Receiver name|نام گیرنده|د ترلاسه کوونکي نوم|Alıcı adı
+Receiver phone / WhatsApp|تلفن / واتس‌اپ گیرنده|د ترلاسه کوونکي تلیفون / واټس‌اپ|Alıcı telefonu / WhatsApp
+Goods (what is sent)|کالا (چه چیزی فرستاده می‌شود)|توکي (څه لېږل کېږي)|Eşya (ne gönderiliyor)
+e.g. clothes, documents|مثلاً لباس، اسناد|لکه جامې، اسناد|örn. kıyafet, evrak
+Shipping date|تاریخ ارسال|د لېږلو نېټه|Gönderim tarihi
+Pieces|تعداد بسته|ټوټې|Parça
+Weight (kg)|وزن (کیلوگرام)|وزن (کیلوګرام)|Ağırlık (kg)
+Price per kg|قیمت هر کیلو|د هر کیلو بیه|Kg başı fiyat
+Airline cost per kg|هزینه شرکت هوایی برای هر کیلو|د هر کیلو لپاره د هوايي شرکت لګښت|Havayolu kg başı maliyeti
+Selling price and cost are filled from weight × price per kg. You can still change them by hand.|قیمت فروش و هزینه از وزن × قیمت هر کیلو پر می‌شود. می‌توانید آن‌ها را دستی تغییر دهید.|د پلور بیه او لګښت له وزن × د هر کیلو بیې څخه ډکېږي. تاسو یې لا هم په لاس بدلولی شئ.|Satış fiyatı ve maliyet, ağırlık × kg başı fiyattan doldurulur. Elle de değiştirebilirsiniz.
+Enter the sender name|نام فرستنده را وارد کنید|د لېږونکي نوم ولیکئ|Gönderici adını girin
+Enter the weight in kg|وزن را به کیلوگرام وارد کنید|وزن په کیلوګرام ولیکئ|Ağırlığı kg olarak girin
+CARGO RECEIPT|رسید کارگو|د کارګو رسید|KARGO MAKBUZU
+Cargo receipt|رسید کارگو|د کارګو رسید|Kargo makbuzu
+Shipments|ارسال‌ها|لېږدونه|Gönderiler
+Profit per kg|سود هر کیلو|د هر کیلو ګټه|Kg başı kâr
+All|همه|ټول|Tümü
+Enter your two-step login code first.|اول کد ورود دو مرحله‌ای خود را وارد کنید.|لومړی د دوه پړاوه ننوتلو کوډ ولیکئ.|Önce iki adımlı giriş kodunuzu girin.
+Sign in with your two-step login code to record payments.|برای ثبت پرداخت، با کد ورود دو مرحله‌ای وارد شوید.|د تادیو د ثبتولو لپاره د دوه پړاوه ننوتلو کوډ سره ننوځئ.|Ödeme kaydetmek için iki adımlı giriş kodunuzla giriş yapın.
+Sign in with your two-step login code to change plans.|برای تغییر پلان، با کد ورود دو مرحله‌ای وارد شوید.|د پلان د بدلولو لپاره د دوه پړاوه ننوتلو کوډ سره ننوځئ.|Planları değiştirmek için iki adımlı giriş kodunuzla giriş yapın.
+Sign in with your two-step login code to change payment settings.|برای تغییر تنظیمات پرداخت، با کد ورود دو مرحله‌ای وارد شوید.|د تادیې د تنظیماتو د بدلولو لپاره د دوه پړاوه ننوتلو کوډ سره ننوځئ.|Ödeme ayarlarını değiştirmek için iki adımlı giriş kodunuzla giriş yapın.
+Payment approvers must sign in with their two-step login code.|تأییدکنندگان پرداخت باید با کد ورود دو مرحله‌ای وارد شوند.|د تادیې تاییدوونکي باید د دوه پړاوه ننوتلو کوډ سره ننوځي.|Ödeme onaylayıcıları iki adımlı giriş kodlarıyla giriş yapmalıdır.
+Select airline…|شرکت هوایی را انتخاب کنید…|هوايي شرکت وټاکئ…|Havayolu seçin…
+No supplier is marked as Airline yet, so all suppliers are listed.|هنوز هیچ تأمین‌کننده‌ای «شرکت هوایی» مشخص نشده، بنابراین همه تأمین‌کنندگان نشان داده می‌شوند.|لا هېڅ عرضه کوونکی «هوايي شرکت» نه دی ټاکل شوی، نو ټول عرضه کوونکي ښودل کېږي.|Henüz hiçbir tedarikçi Havayolu olarak işaretlenmedi, bu yüzden tüm tedarikçiler listeleniyor.
+After 30 days: pay to continue, or your books become read-only. Nothing is deleted.|پس از ۳۰ روز: برای ادامه پرداخت کنید، وگرنه دفاتر شما فقط‌خواندنی می‌شوند. هیچ چیزی حذف نمی‌شود.|له ۳۰ ورځو وروسته: د دوام لپاره تادیه وکړئ، که نه ستاسو کتابونه یوازې د لوستلو وړ کېږي. هېڅ شی نه ړنګېږي.|30 gün sonra: devam etmek için ödeyin, yoksa defterleriniz salt okunur olur. Hiçbir şey silinmez.

@@ -15,7 +15,7 @@ const PDF=Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF');
  const auth=async(mode,e)=>{await hash('#/x');await hash('#/'+mode);await p.fill('#aEmail',e);await p.fill('#aPw','secret12');await p.click('#af button');await p.waitForTimeout(700)};
  const toastTxt=()=>p.locator('#toast').innerText().catch(()=>'');
  await p.goto(base);await p.waitForTimeout(500);
- await auth('signup','own@x.com');await auth('signup','lim@x.com');await auth('login','own@x.com');
+ await auth('signup/pro','own@x.com');await auth('signup/pro','lim@x.com');await auth('login','own@x.com');
  await p.click('#addBiz');await p.fill('#nbName','Attach Co');await p.check('#nbSample');await p.click('#nbBtn');await p.waitForTimeout(1000);
  // custom fields
  await hash('#/settings');ok(await p.locator('#cfCard').count()===1,'Custom fields card in Settings');

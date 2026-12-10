@@ -30,6 +30,7 @@ cat > site/_redirects <<'R'
 R
 python3 i18n/build.py
 { echo "(function(){'use strict';"; cat js/1-core.js js/2-engine.js js/3-ui.js js/4-views-a.js js/4-views-b.js js/4-views-c.js js/4-views-d.js js/4-views-e.js js/4-views-f.js js/4-views-g.js js/4-views-h.js js/4-views-i.js js/4-views-j.js js/6-i18n.js js/5-boot.js; echo "})();"; } > site/app.js
+sed -i "s/__APP_VERSION__/$(date +%Y.%m.%d-%H%M)/" site/app.js
 node --check site/app.js
 cat > site/config.js <<'C'
 /* Falak Hesab settings — paste your Supabase details here (Project Settings → API).
@@ -40,7 +41,7 @@ window.FALAK_CONFIG = {
   superAdmin: 'falaktravelagency11@gmail.com'
 };
 C
-{ printf '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<link rel="icon" type="image/png" href="logo-mark.png">\n<link rel="apple-touch-icon" href="logo-mark.png">\n<meta name="theme-color" content="#12345c">\n'; printf '<script src="pre.js"></script>\n'; cat assets/head.html; sed -n '1,/<\/style>/p' shell.html; printf '</head>\n<body>\n'; sed -n '/<\/style>/,$p' shell.html | tail -n +2; printf '<script src="config.js"></script>\n<script src="i18n.js"></script>\n<script src="app.js"></script>\n</body>\n</html>\n'; } > site/index.html
+{ printf '<!doctype html>\n<html lang="en" data-theme="light">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<link rel="icon" type="image/png" href="logo-mark.png">\n<link rel="apple-touch-icon" href="logo-mark.png">\n<meta name="theme-color" content="#0a1324">\n'; printf '<script src="pre.js"></script>\n'; cat assets/head.html; sed -n '1,/<\/style>/p' shell.html; printf '</head>\n<body>\n'; sed -n '/<\/style>/,$p' shell.html | tail -n +2; printf '<script src="config.js"></script>\n<script src="i18n.js"></script>\n<script src="app.js"></script>\n</body>\n</html>\n'; } > site/index.html
 { cat shell.html; echo '<script>window.FALAK_CONFIG={};</script>'; echo '<script>'; cat site/i18n.js; echo '</script><script>'; cat site/app.js; echo '</script>'; } > dist/preview.html
 
 # help chatbot server function (Supabase Edge Function) with the knowledge base inserted

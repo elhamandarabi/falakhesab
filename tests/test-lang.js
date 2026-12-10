@@ -5,7 +5,7 @@ const LANG=process.argv[2]||'fa';
  const p=await b.newPage({viewport:{width:1300,height:900}});await p.route(/fonts\.g/,r=>r.abort());
  p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(l=>{try{localStorage.setItem('falak_lang',l)}catch(e){}},LANG);
- await p.goto('file://'+process.cwd()+'/site/index.html');await p.waitForTimeout(700);
+ await p.goto('file://'+process.cwd()+'/site/_demo.html');await p.waitForTimeout(900);
  const grab=async(h)=>{const arr=await p.evaluate(()=>{const out=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,pe=n.parentElement;if(!pe||['SCRIPT','STYLE','TEXTAREA','PRE'].includes(pe.tagName)||pe.closest('.notr')||pe.closest('[hidden]'))continue;const t=n.nodeValue.trim();if(/[a-z]{3,}/.test(t))out.push(t)}return out});arr.forEach(x=>{if(!left.has(x))left.set(x,h)})};
  const nav=async h=>{await p.evaluate(h=>location.hash=h,h);await p.waitForTimeout(150);await grab(h)};
  const types=['bank','receipt','payment','transfer','customer','supplier','quote','salesorder','salesinvoice','recurringinvoice','creditnote','deliverynote','purchaseorder','purchaseinvoice','debitnote','goodsreceipt','item','writeoff','employee','payslip','expenseclaim','fixedasset','depreciation','journal','project','account','taxcode','currency'];
